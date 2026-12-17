@@ -31,6 +31,7 @@ Environment=ORT_INTER_OP_THREADS=1
 # Comment out for production
 Environment=PYTHONPATH=/app/src
 Volume=%h/dev/personal/artspark/src:/app/src:ro,z
+Volume=%h/dev/personal/artspark/models.yaml:/app/models.yaml:ro,z
 
 Volume=%h/srv/@curate/data:/data:z
 Volume=%h/srv/@curate/models:/models:z
