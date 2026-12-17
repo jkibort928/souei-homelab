@@ -1,0 +1,7 @@
+[Unit]
+Description=Build ArtSpark container image
+
+[Build]
+ImageTag=localhost/curate-app:latest
+SetWorkingDirectory=%h/dev/personal/artspark
+File=%h/dev/personal/artspark/Containerfile
