@@ -27,6 +27,11 @@ Environment=ORT_INTRA_OP_THREADS=6
 #   (doesn't do anything under default ORT_SEQUENTIAL mode)
 Environment=ORT_INTER_OP_THREADS=1
 
+# Development, skip rebuilding image on script edits
+# Comment out for production
+Environment=PYTHONPATH=/app/src
+Volume=%h/dev/personal/artspark/src:/app/src:ro,z
+
 Volume=%h/srv/@curate/data:/data:z
 Volume=%h/srv/@curate/models:/models:z
 Volume=/var/mnt/photos/backups/curate:/var/mnt/photos/backups/curate
