@@ -20,6 +20,12 @@ Environment=MODELS_DIR=/models
 Environment=MEDIA_ROOT=/var/mnt/photos
 Environment=BACKUP_DIR=/var/mnt/photos/backups/curate
 Environment=IMMICH_MEDIA_PREFIX=/usr/src/app/upload
+# intra=6 matches physical cores so compute/cache-heavy ops don't contend on shared SMT units
+#   (0 also defaults to physical cores in ORT).
+Environment=ORT_INTRA_OP_THREADS=6
+# inter=1 prevents extra cross-op thread scheduling if mode changes.
+#   (doesn't do anything under default ORT_SEQUENTIAL mode)
+Environment=ORT_INTER_OP_THREADS=1
 
 Volume=%h/srv/@curate/data:/data:z
 Volume=%h/srv/@curate/models:/models:z
@@ -35,5 +41,6 @@ WantedBy=default.target
 [Service]
 MemoryHigh=11G
 MemoryMax=13.5G
+CPUWeight=20
 Restart=on-failure
 RestartSec=10
