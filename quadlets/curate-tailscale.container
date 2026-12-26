@@ -6,7 +6,7 @@ Requires=curate-web.service
 [Container]
 ContainerName=curate-tailscale
 Image=ghcr.io/tailscale/tailscale:latest
-EnvironmentFile=%E/containers/systemd/curate-tailscale.secrets
+#EnvironmentFile=%E/containers/systemd/curate-tailscale.secrets
 Environment=TS_HOSTNAME=artspark
 Environment=TS_USERSPACE=true
 Environment=TS_STATE_DIR=/var/lib/tailscale
