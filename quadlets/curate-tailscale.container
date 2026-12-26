@@ -1,0 +1,23 @@
+[Unit]
+Description=ArtSpark Tailscale Sidecar
+After=curate-web.service
+Requires=curate-web.service
+
+[Container]
+ContainerName=curate-tailscale
+Image=ghcr.io/tailscale/tailscale:latest
+EnvironmentFile=%E/containers/systemd/curate-tailscale.secrets
+Environment=TS_HOSTNAME=artspark
+Environment=TS_USERSPACE=true
+Environment=TS_STATE_DIR=/var/lib/tailscale
+Environment=TS_SERVE_CONFIG=/config/serve.json
+Volume=%h/srv/@curate/tailscale:/var/lib/tailscale:z
+Volume=%h/srv/@curate/tailscale-config/serve.json:/config/serve.json:ro,z
+Network=immich-internal.network
+
+[Install]
+WantedBy=default.target
+
+[Service]
+Restart=on-failure
+RestartSec=10
