@@ -20,6 +20,7 @@ Environment=MODELS_DIR=/models
 Environment=MEDIA_ROOT=/var/mnt/photos
 Environment=BACKUP_DIR=/var/mnt/photos/backups/curate
 Environment=IMMICH_MEDIA_PREFIX=/usr/src/app/upload
+
 # intra=6 matches physical cores so compute/cache-heavy ops don't contend on shared SMT units
 #   (0 also defaults to physical cores in ORT).
 Environment=ORT_INTRA_OP_THREADS=6
@@ -32,6 +33,11 @@ Environment=ORT_INTER_OP_THREADS=1
 Environment=PYTHONPATH=/app/src
 Volume=%h/dev/personal/artspark/src:/app/src:ro,z
 Volume=%h/dev/personal/artspark/models.yaml:/app/models.yaml:ro,z
+
+# Scout related
+Environment=STAGING_DIR=/var/mnt/photos/curate-staging
+Environment=SCOUT_INBOX_CAP=99
+Volume=/var/mnt/photos/curate-staging:/var/mnt/photos/curate-staging
 
 Volume=%h/srv/@curate/data:/data:z
 Volume=%h/srv/@curate/models:/models:z

@@ -22,7 +22,13 @@ Environment=IMMICH_MEDIA_PREFIX=/usr/src/app/upload
 Environment=PYTHONPATH=/app/src
 Volume=%h/dev/personal/artspark/src:/app/src:ro,z
 
+# Scout related
+Environment=STAGING_DIR=/var/mnt/photos/curate-staging
+Environment=SCOUT_INBOX_CAP=99
+Volume=/var/mnt/photos/curate-staging:/var/mnt/photos/curate-staging
+
 Volume=%h/srv/@curate/data:/data:z
+Volume=%h/srv/@curate/models:/models:ro,z
 Volume=/var/mnt/photos:/var/mnt/photos:ro
 Volume=/etc/localtime:/etc/localtime:ro
 
